@@ -1,0 +1,29 @@
+{
+  "name": "bolo-katha",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "build": "tsc --noEmit && vite build",
+    "test": "tsx --test tests/*.test.ts",
+    "test:ui": "node scripts/browser-check.mjs",
+    "demo": "node scripts/record-demo.mjs",
+    "preview": "vite preview --host 0.0.0.0 --port 3000",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name bolo-katha"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "playwright": "^1.65.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.2",
+    "wrangler": "^4.47.0"
+  }
+}
