@@ -1,0 +1,123 @@
+Bolo Katha
+TELUGU-FIRST VOICE LEDGER
+A shopkeeper speaks. The ledger keeps up.
+SCALER x WISPR FLOW  /  LIVELIHOODS AND SMALL BUSINESS  /  PROTOTYPE
+01
+Record a customer purchase and partial payment in one
+short command. Review the amounts, save, and prepare a
+transparent receipt.
+INR 1,000 opening + INR 240 purchase - INR 100 cash
+= INR 1,140 outstanding
+
+
+Bolo Katha
+PROBLEM
+The rush-hour entry is easy to lose.
+SCALER x WISPR FLOW  /  LIVELIHOODS AND SMALL BUSINESS  /  PROTOTYPE
+02
+Hands are occupied at the counter
+Shopkeepers weigh goods, pack bags and handle cash while regular customers buy on credit.
+Paper and memory leave gaps
+Missed purchases and under-recorded partial payments make month-end reconciliation and customer conversations
+harder.
+The first user
+A Telugu-speaking owner of a kirana, bakery or neighbourhood general store with an Android smartphone.
+
+
+Bolo Katha
+SOLUTION
+One command, one review, one entry.
+SCALER x WISPR FLOW  /  LIVELIHOODS AND SMALL BUSINESS  /  PROTOTYPE
+03
+Speak in Telugu with familiar English terms
+Name the customer, the purchase total and any cash received. Supported corrections replace the earlier amount.
+Review the actual arithmetic
+Separate purchase and payment amounts. Spoken or visual confirmation shows the new balance. Silent mode protects
+counter privacy.
+Keep a receipt and a way back
+Review a WhatsApp statement before sending. Undo within 15 seconds adds a reversal rather than deleting history.
+
+
+Bolo Katha
+WHO BENEFITS
+Start with five nearby stores.
+SCALER x WISPR FLOW  /  LIVELIHOODS AND SMALL BUSINESS  /  PROTOTYPE
+04
+5
+20
+500
+initial pilot target
+first paying users target
+stores in a proposed 90-day pilot
+Broader opportunity: neighbourhood merchants who extend informal credit, plus households that
+need a clear shared account history.
+Founder estimates of 12-13 million stores, 8-10 million smartphone-owning shopkeepers and 100+ million households are unverified.
+Categories overlap. They are not a measured serviceable market.
+
+
+Bolo Katha
+DEPENDENCIES AND FALLBACK
+The demo starts without a secret key.
+SCALER x WISPR FLOW  /  LIVELIHOODS AND SMALL BUSINESS  /  PROTOTYPE
+05
+Speech to text
+Browser speech recognition; Telugu availability and network needs vary.
+Editable transcript and labeled sample commands.
+Understanding
+Local rules parse supported Telugu / English commands. No LLM calls.
+Ambiguous names or amounts require clarification.
+Readback
+Browser speech synthesis uses installed device voices.
+Visual confirmation and silent mode when Telugu voice is absent.
+Storage and sharing
+Local storage; optional WhatsApp and merchant UPI handoff.
+JSON export; receipt text can be copied. No payment verification.
+If speech services change or become costly, text entry and the local ledger remain usable. Wispr Flow supports the building/dictation workflow; its MCP is not the app speech
+engine.
+
+
+Bolo Katha
+TRUST AND LIMITATIONS
+A wrong balance breaks the habit.
+SCALER x WISPR FLOW  /  LIVELIHOODS AND SMALL BUSINESS  /  PROTOTYPE
+06
+Financial checks happen before saving
+Resolve a unique customer; validate each amount from INR 1 to INR 25,000; use integer paise; prevent duplicate saves.
+Confidence never proves correctness
+Only eligible live speech can start a four-second countdown. Missing confidence requires explicit confirmation. Low
+confidence requires retry or manual review.
+Prototype limits are visible
+Synthetic accounts, no cloud backup, no universal dialect support. Noisy-counter accuracy, sub-six-second logging and
+real collections impact remain unmeasured.
+
+
+Bolo Katha
+LAUNCH AND REVENUE
+Win one market lane before a city.
+SCALER x WISPR FLOW  /  LIVELIHOODS AND SMALL BUSINESS  /  PROTOTYPE
+07
+Days 1-7: five shops, in person
+Observe real counter work with consent. Measure first-pass transaction accuracy, logging time and corrections against
+their current method.
+Then: twenty merchants through referrals
+Offer a short assisted trial and revisit at closing time. Reach more owners through local merchant groups and
+wholesalers after reliability improves.
+Price is an experiment
+Test INR 99 per shop per month for ongoing ledger use and collection workflow. No paid users or checkout are claimed.
+Production billing follows validation.
+
+
+Bolo Katha
+PILOT TARGETS, NOT ACHIEVED RESULTS
+Retention matters after the first demo.
+SCALER x WISPR FLOW  /  LIVELIHOODS AND SMALL BUSINESS  /  PROTOTYPE
+08
+Habit: 65% day-60 weekly retention
+Define retained as active on at least 3 of days 54-60. Track the share of retained shops logging 20+ voice entries per
+active day.
+Reliability: >90% first-pass transaction accuracy
+Count exact customer, intent and amounts before edits or undo. Target median logging time below 6 seconds.
+Separately audit incorrect committed entries.
+Collections: 25% faster, 50% fewer disputes
+Compare purchase-to-settlement time and disputes per 100 settled accounts against a baseline. Requires consenting
+shops and actual collections data.
