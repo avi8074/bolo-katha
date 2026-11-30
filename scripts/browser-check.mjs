@@ -111,6 +111,7 @@ try {
   await speech.getByRole('button', { name: 'Cancel', exact: true }).click();
   await speech.locator('.mic-button').click();
   await speech.evaluate(() => window.__speech.onerror({ error: 'not-allowed' }));
+  await speech.getByTestId('flow-card').getByText('Microphone permission denied. Allow it in browser settings, or use the transcript field.', { exact: true }).waitFor({ state: 'visible', timeout: 5000 });
   check('denied microphone offers text fallback', (await speech.getByTestId('flow-card').textContent()).includes('Microphone permission denied'));
   await speechContext.close();
 
@@ -124,6 +125,7 @@ try {
   await fallback.goto(base);
   check('missing Telugu TTS is stated visibly', (await fallback.locator('.dock-status').textContent()).includes('Telugu voice unavailable'));
   await fallback.locator('.mic-button').click();
+  await fallback.locator('.phase-retry').waitFor({ state: 'visible', timeout: 5000 });
   check('missing recognition offers manual fallback', await fallback.locator('.phase-retry').count() === 1);
   await noSpeech.close();
   check('no unhandled browser errors', errors.length === 0);
