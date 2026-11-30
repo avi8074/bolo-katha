@@ -1,0 +1,52 @@
+name: Verify and publish Bolo Katha
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Verify Docker Compose startup without secrets
+        run: |
+          docker compose up --build -d
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://localhost:3000/ > /tmp/bolo.html; then
+              break
+            fi
+            sleep 2
+          done
+          grep -q 'Bolo Katha' /tmp/bolo.html
+          curl --fail --silent http://localhost:3000/ | grep -q 'assets/'
+          docker compose down
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy optional live prototype
+        id: deployment
+        uses: actions/deploy-pages@v4
