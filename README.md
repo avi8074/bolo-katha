@@ -2,6 +2,8 @@
 
 A Telugu-first voice ledger prototype for the Scaler x Wispr Flow **Build for Bharat** hackathon. Track a purchase and partial payment, review the arithmetic, and prepare a customer receipt.
 
+**[Try the live app](https://avi8074.github.io/bolo-katha/)** · **[Watch the 2:07 demo](https://youtu.be/m0o8oVEVcWo)** · **[Pitch PDF](output/pdf/bolo-katha-pitch.pdf)** · **[Submission links](SUBMISSION.md)**
+
 **Theme:** Livelihoods and small business. **Status:** working prototype with synthetic customer accounts. No API keys, paid AI services, account creation, or environment file required to start.
 
 ## Start with Docker
@@ -10,7 +12,7 @@ A Telugu-first voice ledger prototype for the Scaler x Wispr Flow **Build for Bh
 docker compose up --build
 ```
 
-Open **http://localhost:3000**. The main application is served on port 3000, not an Nginx default page. A multi-stage Node 24 / Nginx image builds and serves the static application. First build needs internet to download images and npm packages. Docker execution must be checked on a machine with Docker installed; this development machine did not have Docker.
+Open **http://localhost:3000**. The main application is served on port 3000, not an Nginx default page. A multi-stage Node 24 / Nginx image builds and serves the static application. First build needs internet to download images and npm packages. Docker Compose startup without secrets passed on GitHub's Linux runner on November 30, 2026: [verification run](https://github.com/avi8074/bolo-katha/actions/runs/46465651018). Docker was not installed on the local Windows development machine.
 
 ## Start without Docker
 
@@ -85,7 +87,7 @@ npm run test:ui
 
 - `output/pdf/bolo-katha-pitch.pdf`: eight text-readable slides covering problem, users, dependencies, fallbacks, launch and proposed metrics.
 - `output/pdf/bolo-katha-pitch.txt`: extracted PDF text for accessibility and judging review.
-- `output/demo/`: recorded demo and upload metadata, once generated.
+- [Published demo](https://youtu.be/m0o8oVEVcWo): 2:07 actual-app recording with labeled sample input. Local recording output is generated under `output/demo/` by `npm run demo`.
 - `docs/demo-script.md`: narration and honest demonstration instructions.
 - `docs/submission-checklist.md`: required artifacts and verification limitations.
 
